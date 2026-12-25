@@ -1,122 +1,129 @@
-import { useState } from 'react'
-import heroImg from './assets/hero.png'
-import reactLogo from './assets/react.svg'
-import viteLogo from './assets/vite.svg'
+import { useState, useEffect } from 'react'
 import './App.css'
 
-function App() {
-  const [count, setCount] = useState(0)
+const APPS = [
+  {
+    id: 'todo',
+    name: 'Todo',
+    description: 'Daily tasks and quick checklists.',
+    url: 'https://todo.justawyrdperson.dev',
+    status: 'soon',
+    tag: 'Tasks',
+  },
+  {
+    id: 'groceries',
+    name: 'Groceries',
+    description: 'Shared shopping list for errands.',
+    url: 'https://groceries.justawyrdperson.dev',
+    status: 'soon',
+    tag: 'List',
+  },
+]
 
+function GridIcon() {
   return (
-    <>
-      <section id="center">
-        <div className="hero">
-          <img src={heroImg} className="base" width="170" height="179" alt="" />
-          <img src={reactLogo} className="framework" alt="React logo" />
-          <img src={viteLogo} className="vite" alt="Vite logo" />
-        </div>
-        <div>
-          <h1>Get started</h1>
-          <p>
-            Edit <code>src/App.jsx</code> and save to test <code>HMR</code>
-          </p>
-        </div>
-        <button
-          type="button"
-          className="counter"
-          onClick={() => setCount((count) => count + 1)}
-        >
-          Count is {count}
-        </button>
-      </section>
-
-      <div className="ticks"></div>
-
-      <section id="next-steps">
-        <div id="docs">
-          <svg className="icon" role="presentation" aria-hidden="true">
-            <use href="/icons.svg#documentation-icon"></use>
-          </svg>
-          <h2>Documentation</h2>
-          <p>Your questions, answered</p>
-          <ul>
-            <li>
-              <a href="https://vite.dev/" target="_blank">
-                <img className="logo" src={viteLogo} alt="" />
-                Explore Vite
-              </a>
-            </li>
-            <li>
-              <a href="https://react.dev/" target="_blank">
-                <img className="button-icon" src={reactLogo} alt="" />
-                Learn more
-              </a>
-            </li>
-          </ul>
-        </div>
-        <div id="social">
-          <svg className="icon" role="presentation" aria-hidden="true">
-            <use href="/icons.svg#social-icon"></use>
-          </svg>
-          <h2>Connect with us</h2>
-          <p>Join the Vite community</p>
-          <ul>
-            <li>
-              <a href="https://github.com/vitejs/vite" target="_blank">
-                <svg
-                  className="button-icon"
-                  role="presentation"
-                  aria-hidden="true"
-                >
-                  <use href="/icons.svg#github-icon"></use>
-                </svg>
-                GitHub
-              </a>
-            </li>
-            <li>
-              <a href="https://chat.vite.dev/" target="_blank">
-                <svg
-                  className="button-icon"
-                  role="presentation"
-                  aria-hidden="true"
-                >
-                  <use href="/icons.svg#discord-icon"></use>
-                </svg>
-                Discord
-              </a>
-            </li>
-            <li>
-              <a href="https://x.com/vite_js" target="_blank">
-                <svg
-                  className="button-icon"
-                  role="presentation"
-                  aria-hidden="true"
-                >
-                  <use href="/icons.svg#x-icon"></use>
-                </svg>
-                X.com
-              </a>
-            </li>
-            <li>
-              <a href="https://bsky.app/profile/vite.dev" target="_blank">
-                <svg
-                  className="button-icon"
-                  role="presentation"
-                  aria-hidden="true"
-                >
-                  <use href="/icons.svg#bluesky-icon"></use>
-                </svg>
-                Bluesky
-              </a>
-            </li>
-          </ul>
-        </div>
-      </section>
-
-      <div className="ticks"></div>
-      <section id="spacer"></section>
-    </>
+    <svg width="16" height="16" viewBox="0 0 16 16" fill="none" aria-hidden="true">
+      <rect x="1.5" y="1.5" width="5" height="5" rx="1" stroke="currentColor" strokeWidth="1.4" />
+      <rect x="9.5" y="1.5" width="5" height="5" rx="1" stroke="currentColor" strokeWidth="1.4" />
+      <rect x="1.5" y="9.5" width="5" height="5" rx="1" stroke="currentColor" strokeWidth="1.4" />
+      <rect x="9.5" y="9.5" width="5" height="5" rx="1" stroke="currentColor" strokeWidth="1.4" />
+    </svg>
   )
 }
 
-export default App
+function ListIcon() {
+  return (
+    <svg width="16" height="16" viewBox="0 0 16 16" fill="none" aria-hidden="true">
+      <line x1="2" y1="3.5" x2="14" y2="3.5" stroke="currentColor" strokeWidth="1.4" strokeLinecap="round" />
+      <line x1="2" y1="8" x2="14" y2="8" stroke="currentColor" strokeWidth="1.4" strokeLinecap="round" />
+      <line x1="2" y1="12.5" x2="14" y2="12.5" stroke="currentColor" strokeWidth="1.4" strokeLinecap="round" />
+    </svg>
+  )
+}
+
+function ArrowIcon() {
+  return (
+    <svg width="15" height="15" viewBox="0 0 16 16" fill="none" aria-hidden="true">
+      <path
+        d="M4.5 11.5L11.5 4.5M11.5 4.5H6M11.5 4.5V10"
+        stroke="currentColor"
+        strokeWidth="1.4"
+        strokeLinecap="round"
+        strokeLinejoin="round"
+      />
+    </svg>
+  )
+}
+
+export default function App() {
+  const [view, setView] = useState(() => {
+    return localStorage.getItem('wyrd-hub-view') || 'tiles'
+  })
+
+  useEffect(() => {
+    localStorage.setItem('wyrd-hub-view', view)
+  }, [view])
+
+  return (
+    <div className="page">
+      <header className="topbar">
+        <div className="brand">
+          <h1>justawyrdperson.dev</h1>
+          <p>Small quality-of-life tools, all in one place.</p>
+        </div>
+
+        <div className="view-toggle" role="group" aria-label="View mode">
+          <button
+            type="button"
+            className={view === 'tiles' ? 'active' : ''}
+            onClick={() => setView('tiles')}
+            aria-pressed={view === 'tiles'}
+          >
+            <GridIcon />
+            <span>Tiles</span>
+          </button>
+          <button
+            type="button"
+            className={view === 'list' ? 'active' : ''}
+            onClick={() => setView('list')}
+            aria-pressed={view === 'list'}
+          >
+            <ListIcon />
+            <span>List</span>
+          </button>
+        </div>
+      </header>
+
+      <main className={`apps ${view}`}>
+        {APPS.map((app) => {
+          const isSoon = app.status === 'soon'
+          return (
+            <a
+              key={app.id}
+              href={isSoon ? undefined : app.url}
+              className={`app-item ${isSoon ? 'is-soon' : ''}`}
+              aria-disabled={isSoon}
+            >
+              <div className="app-main">
+                <div className="app-title-row">
+                  <h2>{app.name}</h2>
+                  <span className={`status-dot ${isSoon ? 'soon' : 'live'}`} />
+                </div>
+                <p>{app.description}</p>
+              </div>
+
+              <div className="app-meta">
+                <span className="tag">{isSoon ? 'Soon' : app.tag}</span>
+                {!isSoon && (
+                  <span className="arrow">
+                    <ArrowIcon />
+                  </span>
+                )}
+              </div>
+            </a>
+          )
+        })}
+      </main>
+    </div>
+  )
+}
