@@ -41,7 +41,11 @@ body {
   min-height: 100vh;
 }
 
-.page[data-theme='light'] {
+.app-shell {
+  min-height: 100vh;
+}
+
+.app-shell[data-theme='light'] {
   color-scheme: light;
   --bg-top: #f8f6fc;
   --bg-mid: #f4f1f8;
@@ -56,17 +60,7 @@ body {
   --accent-dim: rgba(101, 70, 165, 0.1);
   --live: #16865f;
   color: var(--text);
-  position: relative;
-  isolation: isolate;
-}
-
-.page[data-theme='light']::before {
-  content: '';
-  position: fixed;
-  inset: 0;
-  z-index: -1;
   background:
     radial-gradient(ellipse 78% 58% at 50% -18%, rgba(123, 86, 181, 0.12), transparent),
     linear-gradient(180deg, var(--bg-top) 0%, var(--bg-mid) 55%, var(--bg-bottom) 100%);
-  pointer-events: none;
 }

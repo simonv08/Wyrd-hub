@@ -89,93 +89,95 @@ export default function App() {
   }, [theme])
 
   return (
-    <div className="page" data-theme={theme}>
-      <header className="topbar">
-        <div className="brand">
-          <h1>justawyrdperson.dev</h1>
-          <p>Small quality-of-life tools, all in one place.</p>
-        </div>
+    <div className="app-shell" data-theme={theme}>
+      <div className="page">
+        <header className="topbar">
+          <div className="brand">
+            <h1>justawyrdperson.dev</h1>
+            <p>Small quality-of-life tools, all in one place.</p>
+          </div>
 
-        <div className="header-controls">
-          <div className="view-toggle" role="group" aria-label="View mode">
+          <div className="header-controls">
+            <div className="view-toggle" role="group" aria-label="View mode">
+              <button
+                type="button"
+                className={view === 'tiles' ? 'active' : ''}
+                onClick={() => setView('tiles')}
+                aria-pressed={view === 'tiles'}
+              >
+                <GridIcon />
+                <span>Tiles</span>
+              </button>
+              <button
+                type="button"
+                className={view === 'list' ? 'active' : ''}
+                onClick={() => setView('list')}
+                aria-pressed={view === 'list'}
+              >
+                <ListIcon />
+                <span>List</span>
+              </button>
+            </div>
             <button
               type="button"
-              className={view === 'tiles' ? 'active' : ''}
-              onClick={() => setView('tiles')}
-              aria-pressed={view === 'tiles'}
+              className="theme-toggle"
+              onClick={() => setTheme(theme === 'dark' ? 'light' : 'dark')}
+              aria-label={`Switch to ${theme === 'dark' ? 'light' : 'dark'} mode`}
+              aria-pressed={theme === 'light'}
+              title={`Switch to ${theme === 'dark' ? 'light' : 'dark'} mode`}
             >
-              <GridIcon />
-              <span>Tiles</span>
-            </button>
-            <button
-              type="button"
-              className={view === 'list' ? 'active' : ''}
-              onClick={() => setView('list')}
-              aria-pressed={view === 'list'}
-            >
-              <ListIcon />
-              <span>List</span>
+              <ThemeIcon theme={theme} />
             </button>
           </div>
-          <button
-            type="button"
-            className="theme-toggle"
-            onClick={() => setTheme(theme === 'dark' ? 'light' : 'dark')}
-            aria-label={`Switch to ${theme === 'dark' ? 'light' : 'dark'} mode`}
-            aria-pressed={theme === 'light'}
-            title={`Switch to ${theme === 'dark' ? 'light' : 'dark'} mode`}
-          >
-            <ThemeIcon theme={theme} />
-          </button>
-        </div>
-      </header>
+        </header>
 
-      <main className={`apps ${view}`}>
-        {APPS.map((app) => {
-          const isSoon = app.status === 'soon'
-          return (
-            <article
-              key={app.id}
-              className={`app-item ${isSoon ? 'is-soon' : ''} ${app.repo ? 'has-repo' : ''}`}
-            >
-              <a
-                href={isSoon ? undefined : app.url}
-                className="app-link"
-                aria-disabled={isSoon}
+        <main className={`apps ${view}`}>
+          {APPS.map((app) => {
+            const isSoon = app.status === 'soon'
+            return (
+              <article
+                key={app.id}
+                className={`app-item ${isSoon ? 'is-soon' : ''} ${app.repo ? 'has-repo' : ''}`}
               >
-                <div className="app-main">
-                  <div className="app-title-row">
-                    <h2>{app.name}</h2>
-                    <span className={`status-dot ${isSoon ? 'soon' : 'live'}`} />
-                    {!isSoon && (
-                      <span className="arrow">
-                        <ArrowIcon />
-                      </span>
-                    )}
-                  </div>
-                  <p>{app.description}</p>
-                </div>
-
-                <div className="app-meta">
-                  <span className="tag">{isSoon ? 'Soon' : app.tag}</span>
-                </div>
-              </a>
-              {app.repo && (
                 <a
-                  className="repo-link"
-                  href={app.repo}
-                  target="_blank"
-                  rel="noreferrer"
-                  aria-label={`GitHub repository for ${app.name}`}
+                  href={isSoon ? undefined : app.url}
+                  className="app-link"
+                  aria-disabled={isSoon}
                 >
-                  <span>GitHub</span>
-                  <ArrowIcon />
+                  <div className="app-main">
+                    <div className="app-title-row">
+                      <h2>{app.name}</h2>
+                      <span className={`status-dot ${isSoon ? 'soon' : 'live'}`} />
+                      {!isSoon && (
+                        <span className="arrow">
+                          <ArrowIcon />
+                        </span>
+                      )}
+                    </div>
+                    <p>{app.description}</p>
+                  </div>
+
+                  <div className="app-meta">
+                    <span className="tag">{isSoon ? 'Soon' : app.tag}</span>
+                  </div>
                 </a>
-              )}
-            </article>
-          )
-        })}
-      </main>
+                {app.repo && (
+                  <a
+                    className="repo-link"
+                    href={app.repo}
+                    target="_blank"
+                    rel="noreferrer"
+                    aria-label={`GitHub repository for ${app.name}`}
+                  >
+                    <span>GitHub</span>
+                    <ArrowIcon />
+                  </a>
+                )}
+              </article>
+            )
+          })}
+        </main>
+      </div>
     </div>
   )
 }
