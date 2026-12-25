@@ -48,41 +48,84 @@ function ArrowIcon() {
   )
 }
 
+function ThemeIcon({ theme }) {
+  return theme === 'dark' ? (
+    <svg width="16" height="16" viewBox="0 0 16 16" fill="none" aria-hidden="true">
+      <circle cx="8" cy="8" r="3" stroke="currentColor" strokeWidth="1.3" />
+      <path
+        d="M8 1.5v1.2M8 13.3v1.2M14.5 8h-1.2M2.7 8H1.5m11.1-4.6-.85.85m-7.5 7.5-.85.85m9.2 0-.85-.85m-7.5-7.5-.85-.85"
+        stroke="currentColor"
+        strokeWidth="1.3"
+        strokeLinecap="round"
+      />
+    </svg>
+  ) : (
+    <svg width="16" height="16" viewBox="0 0 16 16" fill="none" aria-hidden="true">
+      <path
+        d="M13.5 10.1A5.8 5.8 0 0 1 5.9 2.5a5.9 5.9 0 1 0 7.6 7.6Z"
+        stroke="currentColor"
+        strokeWidth="1.3"
+        strokeLinecap="round"
+        strokeLinejoin="round"
+      />
+    </svg>
+  )
+}
+
 export default function App() {
   const [view, setView] = useState(() => {
     return localStorage.getItem('wyrd-hub-view') === 'list' ? 'list' : 'tiles'
+  })
+  const [theme, setTheme] = useState(() => {
+    return localStorage.getItem('wyrd-hub-theme') === 'light' ? 'light' : 'dark'
   })
 
   useEffect(() => {
     localStorage.setItem('wyrd-hub-view', view)
   }, [view])
 
+  useEffect(() => {
+    localStorage.setItem('wyrd-hub-theme', theme)
+  }, [theme])
+
   return (
-    <div className="page">
+    <div className="page" data-theme={theme}>
       <header className="topbar">
         <div className="brand">
           <h1>justawyrdperson.dev</h1>
           <p>Small quality-of-life tools, all in one place.</p>
         </div>
 
-        <div className="view-toggle" role="group" aria-label="View mode">
+        <div className="header-controls">
+          <div className="view-toggle" role="group" aria-label="View mode">
+            <button
+              type="button"
+              className={view === 'tiles' ? 'active' : ''}
+              onClick={() => setView('tiles')}
+              aria-pressed={view === 'tiles'}
+            >
+              <GridIcon />
+              <span>Tiles</span>
+            </button>
+            <button
+              type="button"
+              className={view === 'list' ? 'active' : ''}
+              onClick={() => setView('list')}
+              aria-pressed={view === 'list'}
+            >
+              <ListIcon />
+              <span>List</span>
+            </button>
+          </div>
           <button
             type="button"
-            className={view === 'tiles' ? 'active' : ''}
-            onClick={() => setView('tiles')}
-            aria-pressed={view === 'tiles'}
+            className="theme-toggle"
+            onClick={() => setTheme(theme === 'dark' ? 'light' : 'dark')}
+            aria-label={`Switch to ${theme === 'dark' ? 'light' : 'dark'} mode`}
+            aria-pressed={theme === 'light'}
+            title={`Switch to ${theme === 'dark' ? 'light' : 'dark'} mode`}
           >
-            <GridIcon />
-            <span>Tiles</span>
-          </button>
-          <button
-            type="button"
-            className={view === 'list' ? 'active' : ''}
-            onClick={() => setView('list')}
-            aria-pressed={view === 'list'}
-          >
-            <ListIcon />
-            <span>List</span>
+            <ThemeIcon theme={theme} />
           </button>
         </div>
       </header>

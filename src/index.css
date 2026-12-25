@@ -1,4 +1,5 @@
 :root {
+  color-scheme: dark;
   --bg-top: #0d0918;
   --bg-mid: #100b1d;
   --bg-bottom: #050408;
@@ -34,4 +35,28 @@ body {
   background-attachment: fixed;
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
+}
+
+.page {
+  min-height: 100vh;
+}
+
+.page[data-theme='light'] {
+  color-scheme: light;
+  --bg-top: #f8f6fc;
+  --bg-mid: #f4f1f8;
+  --bg-bottom: #eeebf3;
+  --surface: rgba(255, 255, 255, 0.72);
+  --surface-hover: rgba(255, 255, 255, 0.96);
+  --border: rgba(44, 34, 59, 0.12);
+  --border-hover: rgba(101, 70, 165, 0.3);
+  --text: #261f32;
+  --text-muted: #746c80;
+  --accent: #6546a5;
+  --accent-dim: rgba(101, 70, 165, 0.1);
+  --live: #16865f;
+  color: var(--text);
+  background:
+    radial-gradient(ellipse 78% 58% at 50% -18%, rgba(123, 86, 181, 0.12), transparent),
+    linear-gradient(180deg, var(--bg-top) 0%, var(--bg-mid) 55%, var(--bg-bottom) 100%);
 }
