@@ -72,11 +72,7 @@
 }
 
 .apps.tiles .app-item {
-  display: flex;
-  flex-direction: column;
-  justify-content: space-between;
-  min-height: 152px;
-  padding: 20px;
+  min-height: 164px;
 }
 
 /* Clean List View */
@@ -88,6 +84,12 @@
 
 .apps.list .app-item {
   display: flex;
+  align-items: center;
+  gap: 16px;
+}
+
+.apps.list .app-link {
+  flex-direction: row;
   align-items: center;
   justify-content: space-between;
   gap: 16px;
@@ -103,25 +105,47 @@
 
 /* Shared Item Styling */
 .app-item {
+  position: relative;
   background: var(--surface);
   border: 1px solid var(--border);
-  border-radius: 12px;
-  text-decoration: none;
-  color: inherit;
+  border-radius: 10px;
   transition:
     background 0.15s ease,
-    border-color 0.15s ease,
-    transform 0.15s ease;
+    border-color 0.15s ease;
 }
 
 .app-item:not(.is-soon):hover {
   background: var(--surface-hover);
   border-color: var(--border-hover);
-  transform: translateY(-1px);
+}
+
+.app-link {
+  display: flex;
+  height: 100%;
+  flex: 1;
+  flex-direction: column;
+  justify-content: space-between;
+  color: inherit;
+  text-decoration: none;
+  outline-offset: -3px;
+}
+
+.apps.tiles .app-link {
+  min-height: 162px;
+  padding: 18px;
+}
+
+.app-link:focus-visible,
+.repo-link:focus-visible {
+  outline: 2px solid var(--accent);
 }
 
 .app-item.is-soon {
   opacity: 0.72;
+  cursor: default;
+}
+
+.app-item.is-soon .app-link {
   cursor: default;
 }
 
@@ -138,7 +162,7 @@
 
 .app-item h2 {
   font-size: 1rem;
-  font-weight: 550;
+  font-weight: 600;
   letter-spacing: -0.01em;
 }
 
@@ -171,7 +195,7 @@
 }
 
 .apps.tiles .app-meta {
-  margin-top: 20px;
+  margin-top: 16px;
 }
 
 .tag {
@@ -188,12 +212,39 @@
 .arrow {
   color: var(--text-muted);
   display: inline-flex;
+  margin-left: auto;
   transition: color 0.15s ease, transform 0.15s ease;
 }
 
-.app-item:not(.is-soon):hover .arrow {
+.app-link:hover .arrow {
   color: var(--accent);
   transform: translate(1px, -1px);
+}
+
+.repo-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  color: var(--text-muted);
+  font-size: 0.75rem;
+  line-height: 1;
+  text-decoration: none;
+  transition: color 0.15s ease;
+}
+
+.apps.tiles .repo-link {
+  position: absolute;
+  right: 18px;
+  bottom: 18px;
+}
+
+.apps.list .repo-link {
+  flex-shrink: 0;
+  margin-right: 18px;
+}
+
+.repo-link:hover {
+  color: var(--text);
 }
 
 @media (max-width: 560px) {
@@ -201,8 +252,18 @@
     padding: 36px 16px 60px;
   }
 
+  .apps.list .app-link {
+    align-items: flex-start;
+    flex-direction: column;
+    gap: 10px;
+  }
+
   .apps.list .app-main {
     flex-direction: column;
     gap: 2px;
+  }
+
+  .apps.list .repo-link {
+    margin-right: 14px;
   }
 }

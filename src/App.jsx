@@ -3,20 +3,13 @@ import './App.css'
 
 const APPS = [
   {
-    id: 'todo',
-    name: 'Todo',
-    description: 'Daily tasks and quick checklists.',
-    url: 'https://todo.justawyrdperson.dev',
-    status: 'soon',
-    tag: 'Tasks',
-  },
-  {
-    id: 'groceries',
-    name: 'Groceries',
-    description: 'Shared shopping list for errands.',
-    url: 'https://groceries.justawyrdperson.dev',
-    status: 'soon',
-    tag: 'List',
+    id: 'lists',
+    name: 'Lists',
+    description: 'Prioritized todos and grocery checklists in one place.',
+    url: 'https://lists.justawyrdperson.dev',
+    repo: 'https://github.com/simonv08/VerdiepingSoftwareToDoPrioritized',
+    status: 'live',
+    tag: 'Todo & Groceries',
   },
 ]
 
@@ -57,7 +50,7 @@ function ArrowIcon() {
 
 export default function App() {
   const [view, setView] = useState(() => {
-    return localStorage.getItem('wyrd-hub-view') || 'tiles'
+    return localStorage.getItem('wyrd-hub-view') === 'list' ? 'list' : 'tiles'
   })
 
   useEffect(() => {
@@ -98,29 +91,45 @@ export default function App() {
         {APPS.map((app) => {
           const isSoon = app.status === 'soon'
           return (
-            <a
+            <article
               key={app.id}
-              href={isSoon ? undefined : app.url}
-              className={`app-item ${isSoon ? 'is-soon' : ''}`}
-              aria-disabled={isSoon}
+              className={`app-item ${isSoon ? 'is-soon' : ''} ${app.repo ? 'has-repo' : ''}`}
             >
-              <div className="app-main">
-                <div className="app-title-row">
-                  <h2>{app.name}</h2>
-                  <span className={`status-dot ${isSoon ? 'soon' : 'live'}`} />
+              <a
+                href={isSoon ? undefined : app.url}
+                className="app-link"
+                aria-disabled={isSoon}
+              >
+                <div className="app-main">
+                  <div className="app-title-row">
+                    <h2>{app.name}</h2>
+                    <span className={`status-dot ${isSoon ? 'soon' : 'live'}`} />
+                    {!isSoon && (
+                      <span className="arrow">
+                        <ArrowIcon />
+                      </span>
+                    )}
+                  </div>
+                  <p>{app.description}</p>
                 </div>
-                <p>{app.description}</p>
-              </div>
 
-              <div className="app-meta">
-                <span className="tag">{isSoon ? 'Soon' : app.tag}</span>
-                {!isSoon && (
-                  <span className="arrow">
-                    <ArrowIcon />
-                  </span>
-                )}
-              </div>
-            </a>
+                <div className="app-meta">
+                  <span className="tag">{isSoon ? 'Soon' : app.tag}</span>
+                </div>
+              </a>
+              {app.repo && (
+                <a
+                  className="repo-link"
+                  href={app.repo}
+                  target="_blank"
+                  rel="noreferrer"
+                  aria-label={`GitHub repository for ${app.name}`}
+                >
+                  <span>GitHub</span>
+                  <ArrowIcon />
+                </a>
+              )}
+            </article>
           )
         })}
       </main>
