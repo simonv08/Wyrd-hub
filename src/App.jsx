@@ -11,6 +11,14 @@ const APPS = [
     status: 'live',
     tag: 'Todo & Groceries',
   },
+  {
+    id: 'gym-tracker',
+    name: 'Gym Tracker',
+    description: 'Workout & progress tracker',
+    url: 'https://gym.justawyrdperson.dev',
+    status: 'live',
+    tag: 'Fitness',
+  },
 ]
 
 function GridIcon() {
